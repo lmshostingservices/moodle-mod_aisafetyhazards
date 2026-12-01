@@ -24,8 +24,6 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['listen_required'] = 'Listen to the complete narration before answering. If playback stops or fails, press Listen to try again. Playing saved narration costs no credits.';
-
 $string['act_access'] = 'Access';
 $string['act_balance'] = 'Balance';
 $string['act_balance_unknown'] = 'Unknown (check access to update)';
@@ -93,6 +91,7 @@ $string['act_warn_insufficient'] = 'The balance ({$a->balance}) is below the pri
 $string['activation'] = 'AI Safety Hazards activation';
 $string['activehazard'] = 'The hazard you are working on';
 $string['aibadimage'] = 'The AI service did not return a usable picture.';
+$string['aicb_needssetup'] = 'Switch on "AI scene drafts" in the AI Safety Hazards settings, and connect this site to LMS Labs, to use it in AI Course Builder.';
 $string['aidraft_audience'] = 'Who the learners are';
 $string['aidraft_brief'] = 'Brief';
 $string['aidraft_briefdefault'] = 'One step of the work task "{$a->task}" ({$a->subindustry}, {$a->industry}) with three realistic hazards, written in {$a->language}.';
@@ -551,6 +550,8 @@ $string['likelihood'] = 'Likelihood';
 $string['limit_count'] = '{$a->length} / {$a->max} characters';
 $string['limit_over'] = '{$a->length} / {$a->max} characters: shorten this so it fits neatly on the page';
 $string['listen'] = 'Listen';
+$string['listen_required'] = 'Listen to the complete narration before answering. If playback stops or fails, press Listen to try again. Playing saved narration costs no credits.';
+
 $string['listen_scene'] = 'Listen';
 $string['listen_stop'] = 'Stop';
 $string['lmslabsapikey'] = 'Standalone LMS Labs API key';
@@ -779,8 +780,8 @@ $string['sceneimage'] = 'Picture';
 $string['sceneimageprompt'] = 'Picture description (for AI)';
 $string['sceneimageprompt_help'] = 'An English description of the picture. LMS Labs AI uses it to create the scene picture. It is never shown to learners.';
 $string['sceneneedshazards'] = 'Hazards not complete';
-$string['sceneneedsrows'] = 'Plays now, but needs Reduce and PPE answers';
 $string['sceneneedsimage'] = 'Needs a picture';
+$string['sceneneedsrows'] = 'Plays now, but needs Reduce and PPE answers';
 $string['scenesaved'] = 'Scene saved.';
 $string['scenesaved_voice'] = 'The voiceover of {$a} changed sentences needs making again: until then that part of the scene is not read out. Make it in the Voiceover step; sentences you did not change keep their voiceover.';
 $string['scenesaved_voice_free'] = 'The voiceover of {$a} changed sentences needs making again: until then that part of the scene is not read out. Make it in the Voiceover step; clips made again after an edit are free (within the free remake allowance), and sentences you did not change keep their voiceover.';
@@ -1074,4 +1075,3 @@ $string['wrongspot'] = 'That hazard is somewhere else in the picture.';
 $string['yourattempts'] = 'Your attempts';
 $string['zipinvalid'] = 'That ZIP file could not be read.';
 $string['ziptoolarge'] = 'That ZIP is too large. Upload at most {$a} pictures and 200 MB unpacked.';
-$string['aicb_needssetup'] = 'Switch on "AI scene drafts" in the AI Safety Hazards settings, and connect this site to LMS Labs, to use it in AI Course Builder.';

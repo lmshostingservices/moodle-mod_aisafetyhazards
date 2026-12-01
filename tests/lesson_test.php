@@ -18,7 +18,6 @@ namespace mod_aisafetyhazards;
 
 use mod_aisafetyhazards\local\lesson;
 use mod_aisafetyhazards\local\manager;
-use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * Tests for the lesson prompt, reading AI drafts and importing them.
@@ -29,7 +28,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_aisafetyhazards\local\lesson
  */
-#[CoversClass(lesson::class)]
 final class lesson_test extends \advanced_testcase {
     /**
      * The fixture draft as decoded JSON.

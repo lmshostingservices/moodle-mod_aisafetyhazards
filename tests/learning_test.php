@@ -18,7 +18,6 @@ namespace mod_aisafetyhazards;
 
 use mod_aisafetyhazards\local\learning;
 use mod_aisafetyhazards\local\manager;
-use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * Tests for playing scenes: dropping labels, the risk they leave, scores and modes.
@@ -29,7 +28,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_aisafetyhazards\local\learning
  */
-#[CoversClass(learning::class)]
 final class learning_test extends \advanced_testcase {
     /**
      * An activity with one trenching scene and an enrolled student.

@@ -20,7 +20,6 @@ use mod_aisafetyhazards\local\ai\lmslabs;
 use mod_aisafetyhazards\local\ai\requests;
 use mod_aisafetyhazards\local\image_positions;
 use mod_aisafetyhazards\local\manager;
-use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * Tests for placing hazard spots where LMS Labs found them in a new picture.
@@ -31,7 +30,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_aisafetyhazards\local\image_positions
  */
-#[CoversClass(image_positions::class)]
 final class image_positions_test extends \advanced_testcase {
     /**
      * The anchors are the real hazards' picture descriptions (the name when there is none), never the distractors.

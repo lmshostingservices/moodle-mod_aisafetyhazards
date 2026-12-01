@@ -23,7 +23,6 @@ use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
 use core_privacy\tests\provider_testcase;
 use mod_aisafetyhazards\local\learning;
-use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * Privacy provider tests.
@@ -34,7 +33,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_aisafetyhazards\privacy\provider
  */
-#[CoversClass(provider::class)]
 final class provider_test extends provider_testcase {
     /** @var \context_module */
     protected $context;

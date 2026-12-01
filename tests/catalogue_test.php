@@ -17,7 +17,6 @@
 namespace mod_aisafetyhazards;
 
 use mod_aisafetyhazards\local\catalogue;
-use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * Tests for the task tree and the risk matrix.
@@ -28,7 +27,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_aisafetyhazards\local\catalogue
  */
-#[CoversClass(catalogue::class)]
 final class catalogue_test extends \advanced_testcase {
     /**
      * Every built-in industry, sub-industry and task has a name.

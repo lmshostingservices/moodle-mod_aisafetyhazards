@@ -17,7 +17,6 @@
 namespace mod_aisafetyhazards;
 
 use mod_aisafetyhazards\local\manager;
-use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * Tests for scenes, hazards and their control rows.
@@ -28,7 +27,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_aisafetyhazards\local\manager
  */
-#[CoversClass(manager::class)]
 final class manager_test extends \advanced_testcase {
     /**
      * A wrong label never lowers the risk; PPE is level PPE; a right label lowers something; the effect is limited.

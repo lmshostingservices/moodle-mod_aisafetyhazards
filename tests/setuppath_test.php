@@ -17,7 +17,6 @@
 namespace mod_aisafetyhazards;
 
 use mod_aisafetyhazards\local\setuppath;
-use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * Tests for the set-up path.
@@ -27,7 +26,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_aisafetyhazards\local\setuppath
  */
-#[CoversClass(setuppath::class)]
 final class setuppath_test extends \advanced_testcase {
     /**
      * Each step has one page; steps 1 and 2 share the builder page.

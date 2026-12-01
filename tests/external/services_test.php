@@ -17,7 +17,6 @@
 namespace mod_aisafetyhazards\external;
 
 use core_external\external_api;
-use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * Web service permission and behaviour tests.
@@ -38,17 +37,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @covers     \mod_aisafetyhazards\external\check_request
  * @covers     \mod_aisafetyhazards\external\dismiss_request
  */
-#[CoversClass(start_attempt::class)]
-#[CoversClass(drop_label::class)]
-#[CoversClass(done_row::class)]
-#[CoversClass(save_scene::class)]
-#[CoversClass(preview_lesson::class)]
-#[CoversClass(finish_attempt::class)]
-#[CoversClass(import_lesson::class)]
-#[CoversClass(generate_image::class)]
-#[CoversClass(draft_scene::class)]
-#[CoversClass(check_request::class)]
-#[CoversClass(dismiss_request::class)]
 final class services_test extends \advanced_testcase {
     /** @var array */
     protected $u = [];

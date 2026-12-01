@@ -17,7 +17,6 @@
 namespace mod_aisafetyhazards;
 
 use mod_aisafetyhazards\admin\setting_activation;
-use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * Tests for the activation panel in the plugin settings page.
@@ -27,7 +26,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_aisafetyhazards\admin\setting_activation
  */
-#[CoversClass(setting_activation::class)]
 final class setting_activation_test extends \advanced_testcase {
     /**
      * The panel renders from stored state only, stores nothing, and offers the actions only when they can work.

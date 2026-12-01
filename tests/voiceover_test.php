@@ -20,7 +20,6 @@ use mod_aisafetyhazards\local\ai\lmslabs;
 use mod_aisafetyhazards\local\ai\requests;
 use mod_aisafetyhazards\local\manager;
 use mod_aisafetyhazards\local\voiceover;
-use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * Tests for voiceover: the narrator voice, what is read, clips and the stored, charged request.
@@ -32,7 +31,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_aisafetyhazards\local\voiceover
  */
-#[CoversClass(voiceover::class)]
 final class voiceover_test extends \advanced_testcase {
     /** @var \stdClass */
     protected $instance;

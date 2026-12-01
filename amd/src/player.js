@@ -413,6 +413,7 @@ class Player {
      * row and scrolls inside only if its content is taller still. A very wide screen centres the slide instead of
      * stretching the side panel.
      */
+    // eslint-disable-next-line complexity
     fit() {
         const play = this.stage && this.stage.querySelector('.sh-play');
         if (!play || !play.isConnected) {
@@ -1529,6 +1530,7 @@ class Player {
      * @param {object|null} h
      * @param {string|null} row
      */
+    // eslint-disable-next-line complexity
     drawQuestion(h, row) {
         const on = !!(h && row);
         this.q.hidden = !on;
@@ -1705,6 +1707,7 @@ class Player {
      * @param {object} h the hazard
      * @returns {HTMLElement}
      */
+    // eslint-disable-next-line complexity
     chip(c, row, index, h) {
         const study = this.mode === 'study';
         const chosen = row !== 'hazard' && Number(c.chosen);

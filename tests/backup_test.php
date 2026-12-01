@@ -17,7 +17,6 @@
 namespace mod_aisafetyhazards;
 
 use mod_aisafetyhazards\local\learning;
-use PHPUnit\Framework\Attributes\CoversNothing;
 
 /**
  * Backup and restore tests (duplicate, and course backup with user data).
@@ -28,7 +27,6 @@ use PHPUnit\Framework\Attributes\CoversNothing;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @coversNothing
  */
-#[CoversNothing]
 final class backup_test extends \advanced_testcase {
     /**
      * Backs up a course with users and restores it as a new course.

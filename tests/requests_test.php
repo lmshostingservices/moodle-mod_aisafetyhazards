@@ -18,7 +18,6 @@ namespace mod_aisafetyhazards;
 
 use mod_aisafetyhazards\local\ai\lmslabs;
 use mod_aisafetyhazards\local\ai\requests;
-use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * Tests for stored LMS Labs requests: scene drafts (24-hour replay) and pictures (no replay). No network.
@@ -30,8 +29,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @covers     \mod_aisafetyhazards\local\ai\requests
  * @covers     \mod_aisafetyhazards\local\ai\lmslabs
  */
-#[CoversClass(requests::class)]
-#[CoversClass(lmslabs::class)]
 final class requests_test extends \advanced_testcase {
     /** @var \stdClass */
     protected $instance;

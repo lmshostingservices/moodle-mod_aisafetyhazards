@@ -18,7 +18,6 @@ namespace mod_aisafetyhazards;
 
 use mod_aisafetyhazards\completion\custom_completion;
 use mod_aisafetyhazards\local\learning;
-use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * Custom completion rule tests.
@@ -29,7 +28,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_aisafetyhazards\completion\custom_completion
  */
-#[CoversClass(custom_completion::class)]
 final class completion_test extends \advanced_testcase {
     /**
      * The activity is complete once an attempt with every scene is finished.

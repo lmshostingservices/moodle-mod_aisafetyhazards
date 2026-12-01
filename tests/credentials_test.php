@@ -17,7 +17,6 @@
 namespace mod_aisafetyhazards;
 
 use mod_aisafetyhazards\local\credentials;
-use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * LMS Labs credentials: Central Config (local_aiconfig) first, then this plugin's settings, never mixed.
@@ -28,7 +27,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_aisafetyhazards\local\credentials
  */
-#[CoversClass(credentials::class)]
 final class credentials_test extends \advanced_testcase {
     /**
      * Restores the real Central Config lookup.

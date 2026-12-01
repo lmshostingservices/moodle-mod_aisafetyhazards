@@ -2,6 +2,11 @@
 
 All notable changes to mod_aisafetyhazards are recorded here.
 
+## [v1.0.28] - 2026-12-01
+
+### Added
+- AI Course Builder: when the course has "Pictures and voiceover" and AI voiceover is switched on for this site, each scene gets its voiceover (each hazard and its controls), included in the price shown before the build. A scene that needs more clips than were priced is left for the teacher, so the charge is never more than the approved price.
+
 ## [v1.0.27] - 2026-11-11
 
 ### Fixed

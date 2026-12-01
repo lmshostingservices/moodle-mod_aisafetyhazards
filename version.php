@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'mod_aisafetyhazards';
-$plugin->version   = 2026111101;
-$plugin->release   = '1.0.27';
+$plugin->version   = 2026120100;
+$plugin->release   = '1.0.28';
 $plugin->requires  = 2024042200; // Moodle 4.4.
 $plugin->supported = [404, 503];
 $plugin->maturity  = MATURITY_STABLE;

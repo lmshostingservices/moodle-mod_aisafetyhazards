@@ -16,8 +16,6 @@
 
 namespace mod_aisafetyhazards\aicoursebuilder;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * AI Course Builder adapter using Safety Hazards' idempotent draft request and native scene storage.
  *
@@ -29,13 +27,17 @@ final class generator {
     /** @var string The plugin's component name. */
     private const COMPONENT = 'mod_aisafetyhazards';
 
+    /** @var int The most voiceover clips one scene is priced and made with (the course's "Pictures and voiceover"). */
+    private const VOICE_CLIPS = 20;
+
     /**
      * Why AI Course Builder cannot use this activity on this site, or null when it can.
      *
      * @return string|null
      */
     public static function native_ready(): ?string {
-        return (new \mod_aisafetyhazards\local\ai\lmslabs())->can_draft() ? null : get_string('aicb_needssetup', 'mod_aisafetyhazards');
+        $ready = (new \mod_aisafetyhazards\local\ai\lmslabs())->can_draft();
+        return $ready ? null : get_string('aicb_needssetup', 'mod_aisafetyhazards');
     }
 
     /**
@@ -88,7 +90,11 @@ final class generator {
      */
     public static function native_estimate(array $brief): int {
         // The scene's text and its picture: a scene without a picture cannot be played.
-        return \mod_aisafetyhazards\local\ai\lmslabs::TEXT_CREDITS + \mod_aisafetyhazards\local\ai\lmslabs::IMAGE_CREDITS;
+        $credits = \mod_aisafetyhazards\local\ai\lmslabs::TEXT_CREDITS + \mod_aisafetyhazards\local\ai\lmslabs::IMAGE_CREDITS;
+        if (self::voice_on(is_array($brief['program'] ?? null) ? $brief['program'] : [])) {
+            $credits += self::VOICE_CLIPS * \mod_aisafetyhazards\local\ai\lmslabs::VOICE_CREDITS;
+        }
+        return $credits;
     }
 
     /**
@@ -129,8 +135,13 @@ final class generator {
         }
         // A new activity starts on the form's default industry (construction). Describe the
         // course's own workplace instead, so a retail or aged-care lesson is not set on a building site.
-        if ((string)$instance->industry === 'construction' && (string)$instance->subindustry === '' && (string)$instance->task === '') {
-            $clean = static fn($v) => \core_text::substr(trim(str_replace(['<', '>'], '', clean_param((string)$v, PARAM_TEXT))), 0, 255);
+        $default = (string)$instance->industry === 'construction' && (string)$instance->subindustry === '';
+        if ($default && (string)$instance->task === '') {
+            $clean = static fn($v) => \core_text::substr(
+                trim(str_replace(['<', '>'], '', clean_param((string)$v, PARAM_TEXT))),
+                0,
+                255
+            );
             $industry = $clean($program['subject'] ?? '') ?: $clean($program['sector'] ?? '') ?: $clean($program['name'] ?? '');
             if ($industry !== '') {
                 $instance->industry = \mod_aisafetyhazards\local\catalogue::CUSTOM;
@@ -254,7 +265,7 @@ final class generator {
         }
         $context = \context_module::instance($cmid);
         if (\mod_aisafetyhazards\local\manager::get_scene_file($context, (int)$scene->id) !== null) {
-            return $done;
+            return self::voice_status($cmid, $instance, $scene, (int)$row->userid, $done);
         }
         try {
             $image = $DB->get_records('aisafetyhazards_aireq', ['aisafetyhazardsid' => (int)$instance->id,
@@ -265,7 +276,8 @@ final class generator {
                     'operation' => $requests::IMAGE, 'targetid' => (int)$scene->id]);
                 if ($tries >= 3) {
                     return ['status' => 'failed', 'retryable' => true,
-                        'error' => 'The scene picture could not be made: ' . clean_param((string)($image->errorcode ?? ''), PARAM_TEXT)];
+                        'error' => 'The scene picture could not be made: '
+                            . clean_param((string)($image->errorcode ?? ''), PARAM_TEXT)];
                 }
                 $requests::start_image($instance, (int)$row->userid, $scene);
                 return ['status' => 'running'];
@@ -274,9 +286,109 @@ final class generator {
                 $image = $requests::check($image, $instance);
             }
         } catch (\Throwable $e) {
-            return ['status' => 'failed', 'retryable' => true, 'error' => 'The scene picture could not be made: ' . $e->getMessage()];
+            return ['status' => 'failed', 'retryable' => true,
+                'error' => 'The scene picture could not be made: ' . $e->getMessage()];
         }
         if (\mod_aisafetyhazards\local\manager::get_scene_file($context, (int)$scene->id) !== null) {
+            return self::voice_status($cmid, $instance, $scene, (int)$row->userid, $done);
+        }
+        return ['status' => 'running'];
+    }
+
+    /**
+     * Whether a scene gets voiceover: the site has voiceover switched on, and the course has pictures and voiceover.
+     *
+     * @param array $program the brief's program
+     * @return bool
+     */
+    private static function voice_on(array $program): bool {
+        return \mod_aisafetyhazards\local\voiceover::enabled()
+            && (!array_key_exists('media', $program) || !empty($program['media']));
+    }
+
+    /**
+     * Whether the AI Course Builder course this activity belongs to has pictures and voiceover.
+     *
+     * @param int $cmid
+     * @return bool
+     */
+    private static function voice_wanted(int $cmid): bool {
+        global $DB;
+        if (!$DB->get_manager()->table_exists('local_aicoursebuilder_job')) {
+            return false;
+        }
+        $sql = 'SELECT p.deliveryjson
+                  FROM {local_aicoursebuilder_job} j
+                  JOIN {local_aicoursebuilder_program} p ON p.id = j.programid
+                 WHERE j.cmid = ?';
+        $delivery = $DB->get_field_sql($sql, [$cmid], IGNORE_MULTIPLE);
+        if ($delivery === false) {
+            return false;
+        }
+        $delivery = json_decode((string)$delivery, true) ?: [];
+        return self::voice_on(['media' => !array_key_exists('media', $delivery) || !empty($delivery['media'])]);
+    }
+
+    /**
+     * Makes the scene's voiceover, a few clips at a time, then reports the activity complete.
+     *
+     * A clip that cannot be made is tried once more; after that the scene is complete without it, and the teacher
+     * sees the missing voiceover in the activity as usual. A scene that needs more clips than were priced is left
+     * without voiceover, so the charge is never more than the approved price.
+     *
+     * @param int $cmid
+     * @param \stdClass $instance
+     * @param \stdClass $scene
+     * @param int $userid
+     * @param array $done the complete result
+     * @return array
+     */
+    private static function voice_status(int $cmid, \stdClass $instance, \stdClass $scene, int $userid, array $done): array {
+        global $DB;
+        if (!self::voice_wanted($cmid)) {
+            return $done;
+        }
+        $requests = '\\mod_aisafetyhazards\\local\\ai\\requests';
+        $voiceover = '\\mod_aisafetyhazards\\local\\voiceover';
+        $context = \context_module::instance($cmid);
+        try {
+            $segments = $voiceover::segments($scene, $voiceover::config($instance), null, $voiceover::parts($instance));
+            if (!$segments || count($segments) > self::VOICE_CLIPS) {
+                return $done;
+            }
+            $made = $DB->get_records('aisafetyhazards_aireq', ['aisafetyhazardsid' => (int)$instance->id,
+                'operation' => $requests::VOICE, 'targetid' => (int)$scene->id]);
+            $waiting = false;
+            foreach ($made as $request) {
+                if (in_array($request->status, ['pending', 'uncertain'], true)) {
+                    $request = $requests::check($request, $instance);
+                    $waiting = $waiting || in_array($request->status, ['pending', 'uncertain'], true);
+                }
+            }
+            if ($waiting) {
+                return ['status' => 'running'];
+            }
+            $missing = [];
+            foreach ($segments as $index => $segment) {
+                if ($voiceover::url($context, (int)$scene->id, $segment) === '') {
+                    $missing[] = $index;
+                }
+            }
+            // Each clip is asked for at most twice.
+            if (!$missing || count($made) >= count($segments) * 2) {
+                return $done;
+            }
+            foreach (array_slice($missing, 0, 5) as $index) {
+                try {
+                    $requests::start_voice($instance, $userid, $scene, $index);
+                } catch (\moodle_exception $e) {
+                    // Already made, or the price changed: leave this clip for the teacher.
+                    if ($e->errorcode !== 'voice_alreadymade') {
+                        return $done;
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
             return $done;
         }
         return ['status' => 'running'];

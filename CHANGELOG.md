@@ -7,6 +7,9 @@ All notable changes to mod_aisafetyhazards are recorded here.
 ### Added
 - AI Course Builder: when the course has "Pictures and voiceover" and AI voiceover is switched on for this site, each scene gets its voiceover (each hazard and its controls), included in the price shown before the build. A scene that needs more clips than were priced is left for the teacher, so the charge is never more than the approved price.
 
+### Fixed
+- Two text fields in the database schema had an empty default, which Moodle's own install checks reject. The schema now matches what Moodle already creates, so nothing changes on existing sites.
+
 ## [v1.0.27] - 2026-11-11
 
 ### Fixed

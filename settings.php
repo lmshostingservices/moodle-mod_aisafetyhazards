@@ -57,13 +57,14 @@ if ($ADMIN->fulltree) {
             0
         )
     );
-    // Off by default: LMS Labs has not published the AI Safety Hazards speech routes yet (tariff: 2 credits per clip).
+    // On by default for new sites: the LMS Labs speech routes are live (2 credits per clip, made only when a teacher
+    // asks or AI Course Builder builds with pictures and voiceover). Existing sites keep their own choice.
     $settings->add(
         new admin_setting_configcheckbox(
             "$component/aivoice",
             get_string('aivoice', $component),
             get_string('aivoice_desc', $component, \mod_aisafetyhazards\local\ai\lmslabs::VOICE_CREDITS),
-            0
+            1
         )
     );
     $voicetypes = [];

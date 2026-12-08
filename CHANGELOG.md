@@ -2,6 +2,11 @@
 
 All notable changes to mod_aisafetyhazards are recorded here.
 
+## [v1.0.29] - 2026-12-08
+
+### Changed
+- "AI voiceover" is now on by default for new sites, because the LMS Labs speech service is live. Existing sites keep the setting they have. A clip is made only when a teacher asks for it, or when AI Course Builder builds a course with "Pictures and voiceover" (included in the price shown before the build).
+
 ## [v1.0.28] - 2026-12-01
 
 ### Added
